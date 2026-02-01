@@ -1,0 +1,15 @@
+const express = require('express');
+const os = require('os');
+const app = express();
+
+app.get('/health', (req, res) => {
+  res.json({
+    status: "UP",
+    vm: os.hostname(),
+    uptime_seconds: os.uptime()
+  });
+});
+
+app.listen(4000, () => {
+  console.log("Health Ping Microservice running on port 4000");
+});
